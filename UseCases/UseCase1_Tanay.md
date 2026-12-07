@@ -2,7 +2,7 @@
 
 ## Student Information
 
-- Name: [Your Name]
+- Name: [Tanay Bidkar]
 - Company: OVOL
 - Problem Statement: PS 9B
 - Feature: Picking Slip Management
