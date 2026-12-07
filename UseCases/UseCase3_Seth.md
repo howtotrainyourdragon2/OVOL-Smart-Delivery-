@@ -2,7 +2,7 @@
 
 ## Student Information
 
-- Name: [Your Name]
+- Name: Seth Su
 - Company: OVOL
 - Problem Statement: PS 9B
 - Feature: Special Handling Management
