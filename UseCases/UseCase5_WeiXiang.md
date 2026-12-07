@@ -6,7 +6,7 @@ Company: OVOL
 Problem Statement: PS 9B
 Feature: 3PL Export Management
 
-## 1. Description
+**1. Description**
 
 The 3PL Export Management feature allows OVOL warehouse staff to select verified delivery records and generate Excel spreadsheets for the third-party logistics (3PL) provider.
 
@@ -14,7 +14,7 @@ Staff can preview the delivery information, manage export drafts and view previo
 
 This feature focuses on providing information for ad hoc printing-company deliveries and does not cover batch delivery planning or direct driver dispatching.
 
-## 2. Business Problem
+**2. Business Problem**
 
 Currently, the 3PL receives photographs of picking slips from OVOL and manually enters the delivery information into a spreadsheet.
 
@@ -22,7 +22,7 @@ This takes up time and may lead to incorrect or missing delivery information.
 
 Generating an Excel spreadsheet directly from verified delivery records can reduce manual work and improve delivery coordination.
 
-## 3. Objective
+**3. Objective**
 
 - Automatically generate Excel spreadsheets from verified delivery records.
 - Reduce manual data entry for the 3PL.
@@ -30,7 +30,7 @@ Generating an Excel spreadsheet directly from verified delivery records can redu
 - Allow staff to manage export drafts and previous exports.
 - Improve the transfer of delivery information between OVOL and the 3PL.
 
-## 4. Actors
+**4. Actors**
 
 Primary Actor:
 
@@ -46,11 +46,11 @@ Supporting System Features:
 - Special Handling Management
 - Delivery Record Management
 
-## 5. Trigger
+**5. Trigger**
 
 Warehouse staff opens the 3PL Export page when verified delivery records are ready to be prepared for the 3PL provider.
 
-## 6. Preconditions
+**6. Preconditions**
 
 - Warehouse staff must have access to the system.
 - Verified delivery records must be available.
@@ -58,7 +58,7 @@ Warehouse staff opens the 3PL Export page when verified delivery records are rea
 - Special-handling information must have been reviewed.
 - An export draft must exist before it can be edited or deleted.
 
-## 7. Postconditions
+**7. Postconditions**
 
 - Selected delivery records are successfully exported into an Excel spreadsheet.
 - Staff can download and share the generated spreadsheet with the 3PL.
@@ -66,7 +66,7 @@ Warehouse staff opens the 3PL Export page when verified delivery records are rea
 - Successfully included delivery records are marked as Exported.
 - Failed exports do not incorrectly update delivery record statuses.
 
-## 8. Main Flow
+**8. Main Flow**
 
 1. Staff opens the 3PL Export page.
 2. The system displays verified delivery records that are ready for export.
@@ -82,7 +82,7 @@ Warehouse staff opens the 3PL Export page when verified delivery records are rea
 12. The selected delivery records are marked as Exported.
 13. Staff downloads and shares the spreadsheet with the 3PL provider.
 
-## 9. Alternative Flows
+**9. Alternative Flows**
 
 ### A1 - Search and Filter Delivery Records
 
@@ -149,14 +149,14 @@ If a delivery record has already been exported, the system displays a warning to
 
 If an exported record requires correction, it must be updated and verified again before a corrected export is generated.
 
-## 11. CRUD Operations
+** 11. CRUD Operations**
 
 - **Create:** Create a new export draft using verified delivery records.
 - **Retrieve:** View export drafts, spreadsheet previews and export history.
 - **Update:** Add or remove delivery records from an existing export draft.
 - **Delete:** Remove export drafts that have not been generated.
 
-## 12. Export Information
+**12. Export Information**
 
 Each Excel spreadsheet contains the following information:
 
@@ -178,7 +178,7 @@ Each export history record contains:
 - Included delivery records
 - Generated spreadsheet file
 
-## 13. Business Rules
+**13. Business Rules**
 
 - Only verified delivery records can be exported.
 - Required delivery information must be included in the spreadsheet.
@@ -191,7 +191,7 @@ Each export history record contains:
 - Exported status does not mean that the 3PL has received the spreadsheet or completed the delivery.
 - Generating one spreadsheet containing multiple ad hoc orders does not include batch delivery planning.
 
-## 14. User Journey
+**14. User Journey**
 
 1. Staff opens the 3PL Export page.
 2. Staff views available verified delivery records.
@@ -202,7 +202,7 @@ Each export history record contains:
 7. Staff downloads and shares the spreadsheet with the 3PL.
 8. The 3PL uses the information for delivery coordination without manually retyping the picking slips.
 
-## 15. Expected Benefits
+**15. Expected Benefits**
 
 - Reduced manual spreadsheet entry for the 3PL.
 - Faster transfer of delivery information.
