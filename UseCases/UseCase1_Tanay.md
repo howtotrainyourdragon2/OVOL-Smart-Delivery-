@@ -1,174 +1,271 @@
-# UC01 - Picking Slip Management
+# UC01 – Account Management & Authentication
 
 ## Student Information
 
-- Name: [Tanay Bidkar]
+- Name: Tanay Bidkar
 - Company: OVOL
-- Problem Statement: PS 9B
-- Feature: Picking Slip Management
+- Problem Statement: PS 9B – Delivery Note Photos to 3PL
+- Feature: Account Management & Authentication
 
-## 1. Description
+---
 
-The Picking Slip Management feature allows OVOL warehouse staff to upload, view, replace and delete picking slip files in one system.
+# 1. Use Case Description
 
-The uploaded files will be prepared for automatic data extraction so that delivery information does not have to be manually entered from photographs.
+The Account Management & Authentication feature allows authorized users to securely access the OVOL Smart Delivery Coordinator system.
 
-This feature focuses on ad hoc deliveries to printing companies and does not cover batch deliveries.
+Users can create accounts, log in, reset forgotten passwords, manage profile information, and maintain secure authenticated sessions before accessing operational modules such as Picking Slips, AI Extraction & Verification, Special Handling, Delivery Records, and 3PL Export.
 
-## 2. Business Problem
+This feature serves as the entry point to the entire system and ensures that only authorized personnel can perform delivery coordination activities.
 
-Currently, warehouse staff take pictures of printed picking slips and send them to the 3PL provider. The 3PL then has to manually enter the information into a spreadsheet.
+---
 
-Since picking slips are originally generated in TXT format, uploading the original files directly can reduce unnecessary steps and manual work.
+# 2. Business Problem
 
-## 3. Objective
+OVOL requires a secure internal system for managing delivery operations and logistics workflows.
 
-- Allow staff to upload and manage picking slips digitally.
-- Reduce the need to take photographs of picking slips.
-- Make uploaded documents easier to find and manage.
-- Prepare picking slips for automatic data extraction.
-- Prevent incorrect or duplicate file uploads.
+Without a centralized authentication system:
 
-## 4. Actors
+- Unauthorized users may gain access to sensitive delivery information.
+- Staff cannot be individually identified when performing actions.
+- User activities cannot be properly tracked.
+- Password management becomes inconsistent.
+- Access control across different modules becomes difficult.
 
-Primary Actor:
+A secure account management system is required to ensure user accountability, data security, and controlled access to business operations.
 
-- OVOL warehouse staff
+---
 
-Supporting System Features:
+# 3. Objectives
 
-- AI Extraction and Verification
+- Allow authorized users to create accounts.
+- Provide secure login functionality.
+- Support password recovery and reset processes.
+- Maintain user profile information.
+- Improve access security.
+- Support session management through Remember Me functionality.
+- Protect sensitive operational data from unauthorized access.
+
+---
+
+# 4. Actors
+
+### Primary Actors
+
+- Warehouse Staff
+- Operations Staff
+- Managers
+
+### Supporting System Features
+
+- Dashboard
+- Picking Slip Management
+- AI Extraction & Verification
+- Special Handling Management
 - Delivery Record Management
+- 3PL Export Management
 
-## 5. Trigger
+---
 
-Warehouse staff opens the Picking Slips page when they need to upload a new picking slip or manage an existing file.
+# 5. Trigger
 
-## 6. Preconditions
+The use case begins when a user attempts to access the OVOL Smart Delivery Coordinator system.
 
-- Warehouse staff must have access to the system.
-- Staff must have the original picking slip file.
-- Existing files must be available before they can be viewed, replaced or deleted.
+---
 
-## 7. Postconditions
+# 6. Preconditions
 
-- Valid picking slip files are successfully uploaded and stored.
-- Uploaded files are available for automatic data extraction.
-- Incorrect files can be replaced.
-- Deleted files are removed from the active file list.
-- Invalid files are prevented from being processed.
+- User has access to the system.
+- User possesses valid account credentials.
+- System is available and operational.
+- User has an assigned role and permissions.
 
-## 8. Main Flow
+---
 
-1. Staff opens the Picking Slips page.
-2. The system displays previously uploaded files.
-3. Staff clicks Upload Picking Slip.
-4. Staff selects a TXT file from their device.
-5. The system checks whether the file is valid.
-6. The system displays a preview of the file.
-7. Staff checks the preview and confirms the upload.
-8. The system saves the picking slip.
-9. The system displays a successful upload message.
-10. The uploaded file is marked as Ready for Extraction.
-11. Staff clicks Extract Information to proceed to AI Extraction and Verification.
+# 7. Postconditions
 
-## 9. Alternative Flows
+- User is successfully authenticated.
+- User session is created.
+- User gains access to authorized modules.
+- Account information is securely stored.
+- Password changes are updated successfully.
+- Unauthorized access attempts are rejected.
 
-### A1 - View Picking Slip
+---
 
-1. Staff opens the Picking Slips page.
-2. Staff searches for an uploaded file.
-3. Staff selects the file.
-4. The system displays the original picking slip and its processing status.
+# 8. Main Success Flow
 
-### A2 - Replace Picking Slip
+### Login
 
-1. Staff selects an existing eligible picking slip.
-2. Staff clicks Replace.
-3. Staff selects the correct file.
-4. The system validates and previews the replacement file.
-5. Staff confirms the replacement.
-6. The system updates the file and requires extraction again if necessary.
+1. User opens the login page.
+2. User enters username or email.
+3. User enters password.
+4. User selects Remember Me if required.
+5. User clicks Login.
+6. System validates credentials.
+7. System authenticates the user.
+8. System creates a user session.
+9. System redirects the user to the dashboard.
 
-### A3 - Delete Picking Slip
+---
 
-1. Staff selects an eligible picking slip.
-2. Staff clicks Delete.
-3. The system displays a confirmation message.
-4. Staff confirms the deletion.
-5. The file is removed from the active file list.
+# 9. Alternative Flows
 
-### A4 - Cancel Upload
+## A1 – Create Account
 
-1. Staff clicks Cancel before confirming the upload.
-2. The system discards the selected file.
-3. Staff returns to the Picking Slips page.
+1. User selects Create Account.
+2. System displays registration form.
+3. User enters required account information.
+4. User submits the form.
+5. System validates the information.
+6. System creates the account.
+7. System displays a success message.
+8. User proceeds to login.
 
-## 10. Exception Flows
+---
 
-### E1 - Invalid File Format
+## A2 – Forgot Password
 
-If staff uploads an unsupported file format, the system displays an error message and requests a valid TXT file.
+1. User selects Forgot Password.
+2. System displays password recovery screen.
+3. User enters registered email or username.
+4. System verifies the account.
+5. System allows password reset.
+6. User creates a new password.
+7. System updates account credentials.
 
-### E2 - Empty or Unreadable File
+---
 
-If the uploaded file is empty or cannot be read, the system prevents the upload and asks staff to select another file.
+## A3 – Update Profile Information
 
-### E3 - Duplicate File
+1. User accesses Profile Settings.
+2. User updates profile details.
+3. System validates information.
+4. System saves changes.
+5. System displays confirmation message.
 
-If the same file has already been uploaded, the system displays a warning and allows staff to view the existing file.
+---
 
-### E4 - Upload Failure
+## A4 – Logout
 
-If the upload fails, the system displays an error message and allows staff to try again.
+1. User selects Logout.
+2. System terminates the session.
+3. User is redirected to the login page.
 
-### E5 - Restricted Deletion
+---
 
-If a picking slip is linked to an exported delivery record, the system prevents permanent deletion to preserve the original delivery information.
+# 10. Exception Flows
 
-## 11. CRUD Operations
+## E1 – Invalid Username
 
-- *Create:* Upload a new picking slip.
-- *Retrieve:* View, search and preview uploaded picking slips.
-- *Update:* Replace an incorrect picking slip.
-- *Delete:* Remove eligible picking slip files.
+If the username does not exist, the system displays an appropriate error message.
 
-## 12. Picking Slip Information
+---
 
-Each uploaded picking slip contains the following information:
+## E2 – Incorrect Password
 
-- File ID
-- File name
-- File format
-- Original file contents
-- Upload date and time
-- Processing status
-- Linked extraction or delivery record, if available
+If the password is incorrect, the system denies access and requests another login attempt.
 
-## 13. Business Rules
+---
 
-- Original TXT picking slips are the preferred input for the proposed system.
-- Uploaded files must be validated before processing.
-- The original picking slip must be available for staff verification.
-- Duplicate uploads should be prevented where possible.
-- Replaced files must be processed again if previous extraction results are no longer accurate.
-- Files linked to exported delivery records cannot be permanently deleted.
-- Valid uploaded files are made available to the AI Extraction and Verification feature.
+## E3 – Existing Username
 
-## 14. User Journey
+If a username already exists during registration, the system requests a different username.
 
-1. Staff opens the Picking Slips page.
-2. Staff selects and uploads a picking slip.
-3. The system validates the file.
-4. Staff previews and confirms the upload.
-5. The system saves the picking slip.
-6. Staff can view, replace or delete eligible files.
-7. The uploaded file is ready for automatic data extraction.
+---
 
-## 15. Expected Benefits
+## E4 – Existing Email Address
 
-- Less reliance on taking photographs of picking slips.
-- Faster preparation of delivery information.
-- Easier management of uploaded documents.
-- Fewer incorrect or duplicate files.
-- Reduced manual work for warehouse staff and the 3PL.
+If an email is already registered, the system prevents duplicate account creation.
+
+---
+
+## E5 – Weak Password
+
+If password requirements are not met, the system displays validation guidance.
+
+---
+
+## E6 – Password Mismatch
+
+If Password and Confirm Password do not match, the system prevents account creation or password reset.
+
+---
+
+## E7 – Session Expired
+
+If a session expires due to inactivity, the system redirects the user to the login page.
+
+---
+
+# 11. CRUD Operations
+
+| Operation | Description |
+|------------|------------|
+| Create | Register a new user account |
+| Retrieve | View account and profile information |
+| Update | Edit profile information, update password, reset password |
+| Delete | Deactivate or remove user account |
+
+---
+
+# 12. Account Information
+
+Each account contains:
+
+- User ID
+- Employee ID
+- Full Name
+- Username
+- Email Address
+- Password (encrypted)
+- User Role
+- Account Status
+- Last Login Date
+- Created Date
+
+---
+
+# 13. Business Rules
+
+- Username must be unique.
+- Email address must be unique.
+- Passwords must meet security requirements.
+- User authentication is required before accessing any module.
+- Passwords must be stored securely.
+- Only authorized users may access protected system features.
+- Remember Me functionality should maintain user sessions securely.
+- Inactive accounts may be disabled by administrators.
+
+---
+
+# 14. User Journey
+
+User
+
+→ Access Login Page
+
+→ Enter Credentials
+
+→ System Validates Credentials
+
+→ User Authenticated
+
+→ Dashboard Access Granted
+
+→ Access Assigned Modules
+
+→ Manage Profile Information
+
+→ Logout When Finished
+
+---
+
+# 15. Expected Benefits
+
+- Improved system security.
+- Controlled access to business data.
+- Better accountability through user identification.
+- Reduced unauthorized access risks.
+- Easier password recovery and account management.
+- Improved user experience when accessing operational modules.
+- Strong foundation for all other system functions.
