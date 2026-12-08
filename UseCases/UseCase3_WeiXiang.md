@@ -215,15 +215,15 @@ Finalised comparison and approval history must be retained.
 
 ## 14. User Journey
 
-** Stage - User Action ~ System Response **
-Selection -Select verified purchasing record ~ Retrieve purchasing information 
-Comparison -Run automated comparison ~ Cross-reference document fields
-Results -View comparison results ~ Highlight matches and discrepancies
-Investigation -Select an exception ~ Display conflicting values
-Review -Record findings and corrective actions ~ Update exception status 
-Revalidation -Compare revised documents ~ Generate updated comparison results
-Report -Preview and download report ~ Generate exception report
-History -View previous comparisons ~ Display historical records 
+** Stage - User Action ~ System Response **  
+Selection -Select verified purchasing record ~ Retrieve purchasing information  
+Comparison -Run automated comparison ~ Cross-reference document fields  
+Results -View comparison results ~ Highlight matches and discrepancies  
+Investigation -Select an exception ~ Display conflicting values  
+Review -Record findings and corrective actions ~ Update exception status  
+Revalidation -Compare revised documents ~ Generate updated comparison results  
+Report -Preview and download report ~ Generate exception report  
+History -View previous comparisons ~ Display historical records   
 
 ## 15. Expected Benefits
 
