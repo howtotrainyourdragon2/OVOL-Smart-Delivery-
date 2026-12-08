@@ -1,271 +1,202 @@
-# UC01 – Account Management & Authentication
+# UC01 — Staff Account & Dashboard Management
 
-## Student Information
+## 1. Project Information
 
-- Name: Tanay Bidkar
-- Company: OVOL
-- Problem Statement: PS 9B – Delivery Note Photos to 3PL
-- Feature: Account Management & Authentication
+- Project Name: OVOL Smart Operations Management System
+- Student Name: Tanay Bidkar
+- Use Case ID: UC01
+- Feature: Staff Account & Dashboard Management
+- Problem Statement: Supporting feature for PS 9B and PS 9C
 
----
+## 2. Problem Description
 
-# 1. Use Case Description
+The proposed OVOL website supports different business operations, including purchasing and delivery management. Different staff members require access to different functions depending on their job responsibilities.
 
-The Account Management & Authentication feature allows authorized users to securely access the OVOL Smart Delivery Coordinator system.
+Without proper account management and access control, unauthorised users may access or modify information that is unrelated to their responsibilities.
 
-Users can create accounts, log in, reset forgotten passwords, manage profile information, and maintain secure authenticated sessions before accessing operational modules such as Picking Slips, AI Extraction & Verification, Special Handling, Delivery Records, and 3PL Export.
+Staff also need a central dashboard to access the relevant features and monitor their work without navigating through multiple separate systems.
 
-This feature serves as the entry point to the entire system and ensures that only authorized personnel can perform delivery coordination activities.
+## 3. Proposed Solution
 
----
+Develop a centralised staff account management system that allows authorised employees to securely log in, access relevant features and monitor operational activities through a shared dashboard.
 
-# 2. Business Problem
+Administrators can create, view, update and deactivate staff accounts and assign appropriate access permissions.
 
-OVOL requires a secure internal system for managing delivery operations and logistics workflows.
+## 4. Objectives
 
-Without a centralized authentication system:
+- Provide secure access to the website.
+- Manage staff accounts in one centralised location.
+- Restrict access based on staff roles.
+- Provide an overview of purchasing and delivery operations.
+- Improve accountability through staff activity records.
 
-- Unauthorized users may gain access to sensitive delivery information.
-- Staff cannot be individually identified when performing actions.
-- User activities cannot be properly tracked.
-- Password management becomes inconsistent.
-- Access control across different modules becomes difficult.
+## 5. Actors
 
-A secure account management system is required to ensure user accountability, data security, and controlled access to business operations.
+**Primary Actors:**
+- Administrator
+- Warehouse staff
+- Purchasing staff
 
----
+**Supporting Actors:**
+- Authentication system
+- Staff account database
+- Purchasing and delivery modules
 
-# 3. Objectives
+## 6. Preconditions
 
-- Allow authorized users to create accounts.
-- Provide secure login functionality.
-- Support password recovery and reset processes.
-- Maintain user profile information.
-- Improve access security.
-- Support session management through Remember Me functionality.
-- Protect sensitive operational data from unauthorized access.
+- The website is available.
+- The staff member has an existing active account.
+- The administrator has permission to manage accounts.
+- Staff credentials and assigned roles are stored in the database.
 
----
+## 7. Trigger
 
-# 4. Actors
+A staff member opens the OVOL website to access their work-related functions, or an administrator wishes to manage staff accounts.
 
-### Primary Actors
+## 8. Main Flow
 
-- Warehouse Staff
-- Operations Staff
-- Managers
+1. The staff member opens the website.
+2. The system displays the login page.
+3. The staff member enters their username or email and password.
+4. The system validates the credentials and account status.
+5. The system identifies the staff member's assigned role.
+6. The staff member is redirected to the main operations dashboard.
+7. The dashboard displays information relevant to the staff member's permissions.
+8. The staff member selects either the purchasing or delivery module, depending on their assigned role.
+9. The system grants access to the authorised module.
+10. Important staff activities are recorded.
+11. The staff member completes their work.
+12. The staff member logs out.
+13. The system ends the session and returns to the login page.
 
-### Supporting System Features
+## 9. Alternative Flows
 
-- Dashboard
-- Picking Slip Management
-- AI Extraction & Verification
-- Special Handling Management
-- Delivery Record Management
-- 3PL Export Management
+### A1 — Create Staff Account
 
----
+1. The administrator opens Staff Management.
+2. The administrator selects Create Account.
+3. The system displays an account creation form.
+4. The administrator enters the staff member's details and assigned role.
+5. The system validates the information.
+6. The administrator confirms account creation.
+7. The system saves the new account and displays a success message.
 
-# 5. Trigger
+### A2 — View and Search Staff Accounts
 
-The use case begins when a user attempts to access the OVOL Smart Delivery Coordinator system.
+1. The administrator opens the staff account list.
+2. The administrator searches by staff name, staff ID or email.
+3. The system displays matching accounts.
+4. The administrator selects an account to view its details.
 
----
+### A3 — Update Staff Account
 
-# 6. Preconditions
+1. The administrator selects an existing account.
+2. The administrator selects Edit.
+3. The administrator updates staff details or permissions.
+4. The system validates and saves the changes.
+5. A confirmation message is displayed.
 
-- User has access to the system.
-- User possesses valid account credentials.
-- System is available and operational.
-- User has an assigned role and permissions.
+### A4 — Deactivate Staff Account
 
----
-
-# 7. Postconditions
-
-- User is successfully authenticated.
-- User session is created.
-- User gains access to authorized modules.
-- Account information is securely stored.
-- Password changes are updated successfully.
-- Unauthorized access attempts are rejected.
-
----
-
-# 8. Main Success Flow
-
-### Login
-
-1. User opens the login page.
-2. User enters username or email.
-3. User enters password.
-4. User selects Remember Me if required.
-5. User clicks Login.
-6. System validates credentials.
-7. System authenticates the user.
-8. System creates a user session.
-9. System redirects the user to the dashboard.
-
----
-
-# 9. Alternative Flows
-
-## A1 – Create Account
-
-1. User selects Create Account.
-2. System displays registration form.
-3. User enters required account information.
-4. User submits the form.
-5. System validates the information.
-6. System creates the account.
-7. System displays a success message.
-8. User proceeds to login.
-
----
-
-## A2 – Forgot Password
-
-1. User selects Forgot Password.
-2. System displays password recovery screen.
-3. User enters registered email or username.
-4. System verifies the account.
-5. System allows password reset.
-6. User creates a new password.
-7. System updates account credentials.
-
----
-
-## A3 – Update Profile Information
-
-1. User accesses Profile Settings.
-2. User updates profile details.
-3. System validates information.
-4. System saves changes.
-5. System displays confirmation message.
-
----
-
-## A4 – Logout
-
-1. User selects Logout.
-2. System terminates the session.
-3. User is redirected to the login page.
-
----
-
-# 10. Exception Flows
-
-## E1 – Invalid Username
-
-If the username does not exist, the system displays an appropriate error message.
-
----
-
-## E2 – Incorrect Password
-
-If the password is incorrect, the system denies access and requests another login attempt.
-
----
-
-## E3 – Existing Username
-
-If a username already exists during registration, the system requests a different username.
-
----
-
-## E4 – Existing Email Address
-
-If an email is already registered, the system prevents duplicate account creation.
-
----
-
-## E5 – Weak Password
-
-If password requirements are not met, the system displays validation guidance.
-
----
-
-## E6 – Password Mismatch
-
-If Password and Confirm Password do not match, the system prevents account creation or password reset.
-
----
-
-## E7 – Session Expired
-
-If a session expires due to inactivity, the system redirects the user to the login page.
-
----
-
-# 11. CRUD Operations
-
-| Operation | Description |
-|------------|------------|
-| Create | Register a new user account |
-| Retrieve | View account and profile information |
-| Update | Edit profile information, update password, reset password |
-| Delete | Deactivate or remove user account |
-
----
-
-# 12. Account Information
-
-Each account contains:
-
-- User ID
-- Employee ID
-- Full Name
+1. The administrator selects an account.
+2. The administrator selects Deactivate.
+3. The system displays a confirmation message.
+4. The administrator confirms the action.
+5. The system disables the account while preserving its activity history.
+
+### A5 — Change Password
+
+1. The staff member opens their profile settings.
+2. The staff member selects Change Password.
+3. The staff member enters their current and new passwords.
+4. The system validates the information.
+5. The password is securely updated.
+
+## 10. Exception Flows
+
+- Invalid credentials: Display an error message and allow the staff member to try again.
+- Inactive account: Deny access and advise the staff member to contact an administrator.
+- Missing required fields: Highlight incomplete fields.
+- Duplicate username or email: Prevent account creation until a unique value is entered.
+- Unauthorised access: Deny access to restricted pages and functions.
+- Invalid password: Display the applicable password requirements.
+- No matching account: Display a no-results message.
+- Expired session: Redirect the staff member to the login page.
+- Last active administrator: Prevent deactivation if it would leave the system without an administrator.
+
+## 11. Postconditions
+
+- Successfully authenticated staff can access authorised features.
+- Staff account changes are saved in the database.
+- Deactivated accounts cannot access the website.
+- Relevant staff activities are recorded.
+- The dashboard reflects available operational information.
+
+## 12. CRUD Operations
+
+| Operation | Function |
+|---|---|
+| Create | Create new staff accounts |
+| Retrieve | View and search staff accounts |
+| Update | Update staff information, roles and permissions |
+| Delete | Logically delete accounts through deactivation |
+
+## 13. Data Requirements
+
+Staff account information:
+
+- Staff ID
+- Full name
 - Username
-- Email Address
-- Password (encrypted)
-- User Role
-- Account Status
-- Last Login Date
-- Created Date
+- Email address
+- Secure password hash
+- Staff role
+- Account status
+- Account creation date
+- Last login date and time
 
----
+Activity record information:
 
-# 13. Business Rules
+- Activity ID
+- Staff ID
+- Action performed
+- Related record or module
+- Date and time
 
-- Username must be unique.
-- Email address must be unique.
-- Passwords must meet security requirements.
-- User authentication is required before accessing any module.
-- Passwords must be stored securely.
-- Only authorized users may access protected system features.
-- Remember Me functionality should maintain user sessions securely.
-- Inactive accounts may be disabled by administrators.
+## 14. Business Rules and Validation
 
----
+- Each staff account must have a unique identifier.
+- Usernames and email addresses must be unique.
+- Passwords must not be stored in plain text.
+- Only authorised administrators can manage staff accounts.
+- Warehouse staff can access delivery-related features.
+- Purchasing staff can access purchasing-related features.
+- Administrators can access both modules.
+- Access restrictions must be enforced by the system, not only by hiding navigation buttons.
+- Inactive accounts cannot log in.
+- Staff activity history must be preserved when an account is deactivated.
+- Staff can only view dashboard information they are authorised to access.
 
-# 14. User Journey
+## 15. System Integration and Proposed Prototype Screens
 
-User
+This feature supports all other use cases.
 
-→ Access Login Page
+- UC02: Purchasing Document Extraction & Management
+- UC03: PO Comparison & Discrepancy Management
+- UC04: AI Picking Slip Extraction & Sorting
+- UC05: Delivery Records & Export Management
 
-→ Enter Credentials
+The dashboard displays relevant information from these modules, such as purchase orders awaiting comparison, unresolved discrepancies, delivery records awaiting verification and export activity.
 
-→ System Validates Credentials
+Proposed screens:
 
-→ User Authenticated
-
-→ Dashboard Access Granted
-
-→ Access Assigned Modules
-
-→ Manage Profile Information
-
-→ Logout When Finished
-
----
-
-# 15. Expected Benefits
-
-- Improved system security.
-- Controlled access to business data.
-- Better accountability through user identification.
-- Reduced unauthorized access risks.
-- Easier password recovery and account management.
-- Improved user experience when accessing operational modules.
-- Strong foundation for all other system functions.
+1. Staff Login
+2. Operations Dashboard
+3. Staff Account List
+4. Create Staff Account
+5. View Staff Account
+6. Edit Staff Account
+7. Deactivate Account Confirmation
+8. Staff Profile and Password Settings
+9. Staff Activity History
+10. Login and Access Error States
