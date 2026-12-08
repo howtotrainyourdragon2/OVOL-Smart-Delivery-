@@ -1,4 +1,4 @@
-# Use Case 03: Automated Purchasing Comparison & Exception Management
+Use Case 03: Automated Purchasing Comparison & Exception Management
 
 ## Project Information
 - Company: OVOL Singapore
@@ -172,12 +172,11 @@ and want to perform a comparison.
 
 ## 11. CRUD Operations
 
-| Operation | Functionality |
-|-----------|---------------|
-| Create | Create comparison records and exception cases |
-| Retrieve | View comparison results, exception reports and history |
-| Update | Update exception notes, corrective actions and review statuses |
-| Delete | Remove unused draft comparisons or invalid draft exception records |
+**Operation & Functionality**
+Create - Create comparison records and exception cases 
+Retrieve - View comparison results, exception reports and history 
+Update - Update exception notes, corrective actions and review statuses 
+Delete - Remove unused draft comparisons or invalid draft exception records 
 
 Finalised comparison and approval history must be retained.
 
@@ -216,16 +215,15 @@ Finalised comparison and approval history must be retained.
 
 ## 14. User Journey
 
-| Stage | User Action | System Response |
-|-------|-------------|-----------------|
-| Selection | Select verified purchasing record | Retrieve purchasing information |
-| Comparison | Run automated comparison | Cross-reference document fields |
-| Results | View comparison results | Highlight matches and discrepancies |
-| Investigation | Select an exception | Display conflicting values |
-| Review | Record findings and corrective actions | Update exception status |
-| Revalidation | Compare revised documents | Generate updated comparison results |
-| Report | Preview and download report | Generate exception report |
-| History | View previous comparisons | Display historical records |
+** Stage - User Action ~ System Response **
+Selection -Select verified purchasing record ~ Retrieve purchasing information 
+Comparison -Run automated comparison ~ Cross-reference document fields
+Results -View comparison results ~ Highlight matches and discrepancies
+Investigation -Select an exception ~ Display conflicting values
+Review -Record findings and corrective actions ~ Update exception status 
+Revalidation -Compare revised documents ~ Generate updated comparison results
+Report -Preview and download report ~ Generate exception report
+History -View previous comparisons ~ Display historical records 
 
 ## 15. Expected Benefits
 
