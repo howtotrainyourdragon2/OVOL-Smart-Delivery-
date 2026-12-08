@@ -1,269 +1,287 @@
-# UC05 — Delivery Records & Export Management
+# Use Case 05: Delivery Records & Export Management
 
-## 1. Project Information
+## Project Information
+- Company: OVOL Singapore
+- Project: OVOL Smart Warehouse & Delivery Management System
+- Member: Nazmi
+- Problem Statement: PS 9B - Delivery Note Photos to 3PL
 
-- Project Name: OVOL Smart Operations Management System
-- Student Name: Nazmi
-- Use Case ID: UC05
-- Feature: Delivery Records & Export Management
-- Problem Statement: PS 9B — Delivery Note Photos to 3PL
+## 1. Description
 
-## 2. Problem Description
+The Delivery Records & Export Management System allows
+warehouse staff to manage verified delivery information
+received from the AI Picking Slip Extraction & Sorting System.
 
-OVOL warehouse staff currently send photographs of picking slips to a third-party logistics provider, who manually transfers the delivery information into spreadsheets.
+Staff can create, view, update, search and manage delivery
+records through a centralised interface.
 
-This process makes delivery information more difficult to organise, search, update and share efficiently.
+The system also allows staff to select delivery records,
+prepare export drafts and generate structured Excel
+spreadsheets for sharing with the third-party logistics
+provider (3PL).
 
-There is a need for a centralised system that manages verified delivery information and generates structured digital spreadsheets for the logistics provider.
+## 2. Business Problem
 
-## 3. Proposed Solution
+OVOL warehouse staff currently send photographs of picking
+slips to the 3PL.
 
-Develop a delivery record management system that receives extracted and verified delivery information from UC04.
+The 3PL manually enters the delivery information into Excel
+spreadsheets for job coordination and driver dispatch.
 
-Warehouse staff can create, view, update, search, filter and delete eligible delivery records through a centralised interface.
+This creates additional manual work and may result in
+incorrect or missing delivery information.
 
-The system also allows warehouse staff to select verified delivery records, preview their information and generate Excel spreadsheets for the 3PL provider. Previously generated exports are maintained for future reference.
+A centralised delivery record and export system is proposed
+to provide an organised digital alternative to sending
+picking slip photographs.
 
-## 4. Objectives
+## 3. Objective
 
-- Centralise delivery information in one system.
-- Improve the organisation and accessibility of delivery records.
-- Allow staff to correct inaccurate delivery information.
+- Centralise verified delivery information.
+- Allow staff to manage and retrieve delivery records.
 - Reduce repeated manual data entry.
-- Generate structured Excel spreadsheets for the 3PL provider.
-- Preserve important delivery remarks and special-handling information.
-- Maintain a history of previously generated exports.
+- Provide accurate digital delivery information to the 3PL.
+- Generate structured Excel spreadsheets.
+- Maintain delivery record and export history.
 
-## 5. Actors
+## 4. Actors
 
-**Primary Actor:**
-- Warehouse staff
+Primary Actor:
+- Warehouse Staff
 
-**Supporting Actors:**
-- Administrator
-- Third-party logistics provider
-- AI Picking Slip Extraction & Sorting module
-- Delivery record database
-- Excel export system
+Secondary Actors:
+- Warehouse Supervisor
+- System Administrator
 
-The third-party logistics provider receives the generated spreadsheet and does not require an account in the proposed website.
+External Actor:
+- Third-Party Logistics Provider (3PL)
+
+## 5. Trigger
+
+Warehouse staff receive verified delivery information
+from Najib's AI Picking Slip Extraction & Sorting System
+and want to manage or export the information.
 
 ## 6. Preconditions
 
-- The warehouse staff member is logged in.
-- The staff member has permission to manage delivery records.
-- Delivery information is available from UC04 or a confirmed manual source.
-- Records selected for export must be verified.
-- The Excel generation function is available.
+- Warehouse staff are logged in.
+- The staff member has access to the delivery records module.
+- Verified picking slip information is available when
+  importing delivery information.
+- Required delivery fields are completed before final export.
 
-## 7. Trigger
+## 7. Postconditions
 
-Warehouse staff need to manage delivery records or prepare a digital delivery spreadsheet for the 3PL provider.
+- Delivery information is stored as structured delivery records.
+- Staff can retrieve and manage delivery information.
+- Selected records are included in an export draft.
+- A structured Excel spreadsheet is generated.
+- The generated spreadsheet is available for staff to
+  download and share with the 3PL.
+- Export details and history are recorded.
 
 ## 8. Main Flow
 
-1. The warehouse staff member opens the Delivery Records page.
-2. The system retrieves existing delivery records from the database.
-3. The system displays the DO number, customer name, delivery information, special-handling flags and record statuses.
-4. The staff member searches or filters the records when necessary.
-5. The staff member selects a delivery record to view its complete information.
-6. The staff member confirms that the required delivery records are ready for export.
-7. The staff member selects one or more verified delivery records.
-8. The staff member selects Export to Excel.
-9. The system validates the selected records.
-10. The system displays a spreadsheet preview containing the required delivery information.
-11. The staff member reviews the spreadsheet preview.
-12. The staff member confirms the export.
-13. The system generates an Excel file containing the selected delivery records.
-14. The system saves the export information in the export history.
-15. The system records that the selected delivery record versions have been exported.
-16. The system displays a successful export message.
-17. The staff member downloads the generated Excel file.
-18. The staff member shares the spreadsheet with the 3PL provider through an approved communication channel.
-19. The 3PL provider uses the digital delivery information to prepare driver dispatch activities.
+### Scenario A: Create Delivery Record
 
-## 9. Alternative Flows
+1. Warehouse staff open Delivery Records.
+2. The system displays existing delivery records.
+3. The staff member selects Create Delivery Record.
+4. The system displays available verified picking slip information.
+5. The staff member selects the relevant verified picking slip.
+6. The system fills in the structured delivery information.
+7. The staff member reviews the delivery record.
+8. The system validates the required fields and checks
+   for duplicate records.
+9. The staff member confirms the creation.
+10. The system saves the delivery record.
+11. The record appears in the delivery records list.
 
-### A1 — Manually Create Delivery Record
+### Scenario B: View and Manage Delivery Records
 
-1. The staff member selects Create Delivery Record.
-2. The system displays a delivery record creation form.
-3. The staff member enters the required delivery information from a confirmed source.
-4. The system validates the entered information.
-5. The staff member selects Save.
-6. The system creates the record with a Pending Review status.
-7. The record is made available to UC04 for verification.
+1. The staff member opens Delivery Records.
+2. The system displays existing delivery records.
+3. The staff member searches, sorts or filters the records.
+4. The staff member selects a delivery record.
+5. The system displays the full delivery information.
+6. The staff member selects Edit when changes are required.
+7. The staff member updates the permitted information.
+8. The system validates the updated information.
+9. The staff member confirms the changes.
+10. The system saves the updated delivery record.
 
-### A2 — Search and Filter Delivery Records
+### Scenario C: Create Export Draft
 
-1. The staff member opens the Delivery Records page.
-2. The staff member enters a customer name or DO number.
-3. The staff member selects relevant status or special-handling filters.
-4. The system displays matching records.
-5. The staff member selects a record to view its details.
+1. The staff member opens Delivery Records.
+2. The staff member selects one or more delivery records.
+3. The staff member selects Create Export Draft.
+4. The system creates an export draft containing the
+   selected delivery records.
+5. The system displays the export preview.
+6. The staff member reviews the selected records.
+7. The staff member adds or removes records when necessary.
+8. The system saves the export draft.
 
-### A3 — Edit Delivery Record
+### Scenario D: Generate Excel Spreadsheet
 
-1. The staff member selects an existing delivery record.
-2. The staff member selects Edit.
-3. The system displays the current information.
-4. The staff member updates the required fields.
-5. The system validates the updated information.
-6. The staff member selects Save Changes.
-7. The system saves the updated record.
-8. The updated record is marked Pending Review.
-9. The record is made available to UC04 for re-verification.
-10. Exporting the updated record is restricted until verification is completed.
+1. The staff member opens an export draft.
+2. The system displays the selected delivery records
+   in a structured spreadsheet preview.
+3. The staff member reviews the information.
+4. The system validates all required export fields.
+5. The staff member confirms the export.
+6. The system generates an Excel spreadsheet.
+7. The system records the export date, staff member
+   and included delivery records.
+8. The staff member downloads the spreadsheet.
+9. The staff member shares the spreadsheet with the 3PL
+   using an appropriate communication channel.
 
-### A4 — Delete Delivery Record
-
-1. The staff member selects an eligible delivery record.
-2. The staff member selects Delete.
-3. The system displays a confirmation message.
-4. The staff member confirms deletion.
-5. The system removes the eligible record.
-6. The delivery record list is updated.
-
-### A5 — Save Export Draft
-
-1. The staff member selects verified delivery records.
-2. The system displays the spreadsheet preview.
-3. The staff member selects Save Draft instead of generating the spreadsheet.
-4. The system stores the selected records as an export draft.
-5. The staff member can return later to modify or complete the export.
-
-### A6 — View Export History
+### Scenario E: Manage Export History
 
 1. The staff member opens Export History.
-2. The system displays previous exports, including file names, export dates and record quantities.
-3. The staff member selects a previous export.
-4. The system displays its export details.
-5. The staff member downloads the previously generated spreadsheet if required.
+2. The system displays previously generated spreadsheets.
+3. The staff member searches or filters export records.
+4. The staff member selects an export record.
+5. The system displays export details and included deliveries.
+6. The staff member downloads the original generated
+   spreadsheet when required.
 
-### A7 — Generate Corrected Export
+## 9. Alternative Flow
 
-1. The staff member identifies an error in a previously exported delivery record.
-2. The staff member updates the current delivery record.
-3. The updated information is sent to UC04 for re-verification.
-4. After successful verification, the staff member generates a corrected export.
-5. The system preserves the original export and records the corrected version separately.
-6. The staff member shares the corrected spreadsheet with the 3PL provider.
+- The staff member manually creates a delivery record
+  when necessary and verifies the entered information.
+- The staff member saves incomplete delivery information
+  as a draft.
+- The staff member edits an eligible delivery record.
+- The staff member removes an unused draft delivery record.
+- The staff member creates an export draft for later use.
+- The staff member adds or removes records from an export draft.
+- The staff member downloads a previously generated spreadsheet.
+- The staff member creates a corrected export if delivery
+  information changes after a previous export.
 
-### A8 — Delete Export Draft
+## 10. Exception Flow
 
-1. The staff member opens the export draft list.
-2. The staff member selects an eligible draft.
-3. The staff member selects Delete.
-4. The system displays a confirmation message.
-5. The staff member confirms deletion.
-6. The system removes the export draft without deleting the associated delivery records.
+- Unverified picking slip:
+  The system prevents it from being imported.
 
-## 10. Exception Flows
+- Duplicate delivery record:
+  The system warns the staff member and prevents unintended
+  duplicate creation.
 
-- Missing required information: Highlight incomplete fields and prevent verification or export.
-- Duplicate DO number: Warn the staff member and request review of the existing record.
-- Invalid weight: Display an error and request a valid weight.
-- Invalid pallet quantity: Request a valid quantity or allow the field to remain blank when unavailable.
-- No matching delivery records: Display a no-results message and allow filters to be reset.
-- No records selected: Prevent export and request at least one delivery record.
-- Unverified delivery record: Exclude the record from export until verification is completed.
-- Record changed after export selection: Revalidate the record and require a refreshed preview.
-- Previously exported record: Display a warning and require confirmation before intentional re-export.
-- Restricted deletion: Prevent permanent deletion of delivery records associated with completed exports.
-- Excel generation failure: Display an error, retain the selected records and allow the staff member to retry.
-- Cancelled operation: Return to the previous page without saving unconfirmed changes.
+- Missing required delivery information:
+  The system highlights the incomplete fields and prevents
+  final export.
 
-## 11. Postconditions
+- Invalid weight or pallet quantity:
+  The system displays a validation error.
 
-- Delivery records are centrally stored and accessible to authorised staff.
-- Created or edited records are marked Pending Review until verified.
-- Successfully generated Excel files contain verified delivery information.
-- Export details and associated record versions are saved.
-- Previous export files remain available for reference.
-- The 3PL provider receives structured delivery information when the staff member shares the generated file.
+- No records selected:
+  The system prevents export draft creation.
 
-## 12. CRUD Operations
+- Delivery information changes after export:
+  The system identifies the need for a corrected export
+  while retaining the previous export history.
 
-| Operation | Function |
-|---|---|
-| Create | Create delivery records and export drafts |
-| Retrieve | View delivery records, export drafts and export history |
-| Update | Edit delivery information and export draft selections |
-| Delete | Delete eligible delivery records and export drafts |
+- Excel generation failure:
+  The system displays an error and retains the export draft
+  for another attempt.
 
-## 13. Data Requirements
+- Unauthorised modification:
+  The system prevents restricted changes.
 
-Delivery record information:
+## 11. CRUD Operations
 
-- Delivery record ID
-- Delivery Order (DO) number
-- Customer name
-- Delivery address
-- Total order weight
-- Weight unit
-- Pallet quantity, where available
-- Delivery remarks
-- S&D order indication
-- Special-handling flags
-- Associated picking slip ID, where available
-- Verification status
-- Record version
-- Export status
-- Created by
-- Creation and update dates
+### Delivery Records
 
-Export record information:
+| Operation | Functionality |
+|-----------|---------------|
+| Create | Create delivery records from verified information or manual entry |
+| Retrieve | View, search, sort and filter delivery records |
+| Update | Edit permitted delivery information and record status |
+| Delete | Remove unused draft delivery records |
 
-- Export ID
-- Export file name
-- Selected delivery record IDs and versions
-- Number of exported records
-- Export date and time
-- Exported by
-- Export status
-- Generated file
+### Export Management
 
-## 14. Business Rules and Validation
+| Operation | Functionality |
+|-----------|---------------|
+| Create | Create export drafts and generate Excel spreadsheets |
+| Retrieve | View export drafts, export details and export history |
+| Update | Add or remove delivery records from export drafts |
+| Delete | Delete unused export drafts |
 
-- Delivery records must have a unique DO number within the applicable delivery scope.
-- Required delivery information must be completed before verification.
-- Weight must be a valid positive numeric value.
-- Pallet quantity must be a valid non-negative whole number when provided.
-- Pallet quantity may remain blank when unavailable.
-- Original delivery remarks and confirmed special-handling information must be preserved.
-- New and edited delivery records must undergo verification.
-- Only verified delivery record versions can be exported.
-- Selected records must be revalidated immediately before Excel generation.
-- Previously completed exports must be preserved.
-- Records associated with completed exports cannot be permanently deleted.
-- Corrected delivery information must be re-verified before a new export is generated.
-- Export status indicates that an Excel file has been successfully generated. It does not indicate that the 3PL has received the file or that the delivery has been completed.
-- The Excel spreadsheet must contain all required delivery information.
-- The final spreadsheet format must follow the client's confirmed requirements.
+## 12. Business Rules and Validation
 
-## 15. System Integration and Proposed Prototype Screens
+- Only authorised staff can manage delivery records.
+- Imported picking slip information must be verified.
+- Manually created delivery records must be reviewed
+  before export.
+- Duplicate delivery records must be prevented.
+- Customer names and delivery addresses are required.
+- Delivery Order numbers must be recorded.
+- Weight must contain a valid numeric value and unit.
+- Pallet quantity must be recorded if available.
+- Missing pallet quantities must not be treated as zero.
+- Original delivery remarks must be preserved.
+- Special-item indicators must be included in the export.
+- Delivery records with missing required information
+  cannot be exported.
+- At least one eligible delivery record must be selected
+  before generating an Excel spreadsheet.
+- Generated spreadsheets must be retained in export history.
+- Previously generated spreadsheets must not be silently changed.
+- Changes to previously exported records require a
+  corrected export when relevant.
+- Finalised records must be retained for traceability.
+- The system does not replace the 3PL's driver dispatch system.
 
-UC01 provides authenticated warehouse staff access to the delivery module.
+## 13. Excel Export Information
 
-UC05 receives verified delivery information from UC04 and allows warehouse staff to manage delivery records and generate Excel spreadsheets.
+The spreadsheet contains the following required
+delivery information:
 
-When delivery information is created manually or edited, the record is passed back to UC04 for verification.
+| Column | Description |
+|--------|-------------|
+| DO Number | Delivery Order reference |
+| Customer Name | Customer receiving the delivery |
+| Delivery Address | Destination of the delivery |
+| Total Order Weight | Total delivery weight with unit |
+| Pallet Quantity | Number of pallets, if available |
+| Delivery Remarks | Original delivery instructions |
+| Special Items / S&D | Indicator for foam board, PVC, rolls or related S&D orders |
 
-UC05 provides delivery record counts, pending review counts and export information to the shared operations dashboard.
+Additional information may be included if available
+and useful to the 3PL:
 
-Proposed screens:
+- Requested delivery date
+- Requested delivery time
+- Delivery restrictions
+- Urgent delivery indicator
+- Special handling instructions
 
-1. Delivery Records Dashboard
-2. Delivery Record List
-3. Create Delivery Record
-4. View Delivery Record
-5. Edit Delivery Record
-6. Delete Record Confirmation
-7. Select Records for Export
-8. Excel Spreadsheet Preview
-9. Export Draft List
-10. Edit Export Draft
-11. Export Success
-12. Export History
-13. View Export Details
-14. Validation and Export Error States
+The final spreadsheet format should be reviewed against
+the 3PL's actual operational requirements.
+
+## 14. User Journey
+
+| Stage | User Action | System Response |
+|-------|-------------|-----------------|
+| Receive Information | Select verified picking slip | Retrieve structured delivery information |
+| Create Record | Review and confirm delivery details | Validate and save record |
+| Manage Records | Search, filter or edit records | Display and update delivery information |
+| Select Records | Select deliveries for export | Create export draft |
+| Preview | Review selected delivery information | Display spreadsheet preview |
+| Finalise | Confirm export | Validate and generate Excel file |
+| Share | Download and share spreadsheet | Provide digital delivery information |
+| History | Retrieve previous export | Display original export details |
+
+## 15. Expected Benefits
+
+- Reduced manual data entry for the 3PL.
+- Improved accuracy of delivery information.
+- Faster preparation of delivery spreadsheets.
+- Better organisation of delivery records.
+- Easier retrieval of previous delivery information.
+- Improved traceability through export history.
+- Reduced reliance on sending picking slip photographs.
