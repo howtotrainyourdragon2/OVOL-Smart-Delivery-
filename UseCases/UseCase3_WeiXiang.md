@@ -1,227 +1,237 @@
-# UC03 — Purchase Order Comparison & Discrepancy Management
+# Use Case 03: Automated Purchasing Comparison & Exception Management
 
-## 1. Project Information
+## Project Information
+- Company: OVOL Singapore
+- Project: OVOL Smart Warehouse & Delivery Management System
+- Member: Wei Xiang
+- Problem Statement: PS 9C - PO vs Supplier Pricing Cross-Check
 
-- Project Name: OVOL Smart Operations Management System
-- Student Name: Wei Xiang
-- Use Case ID: UC03
-- Feature: Purchase Order Comparison & Discrepancy Management
-- Problem Statement: PS 9C — PO vs Supplier Pricing Cross-Check
+## 1. Description
 
-## 2. Problem Description
+The Automated Purchasing Comparison & Exception Management
+System receives verified purchasing information from the
+Purchasing Document Extraction & Management System.
 
-OVOL's purchasing staff manually compare re-order Excel spreadsheets, PDF purchase orders and supplier sales confirmations to identify differences in purchasing information.
+The system automatically cross-references information from
+the Re-order Excel file, Purchase Order and Supplier Sales
+Confirmation.
 
-Manually checking individual product entries is time-consuming and may result in discrepancies being overlooked, including incorrect unit prices, quantities, currencies, delivery dates and missing or additional products.
+It identifies discrepancies, generates exception reports
+and allows purchasing staff to review and manage exceptions
+before purchasing processes continue.
 
-These discrepancies must be resolved before the purchase order is created in the ERP system.
+## 2. Business Problem
 
-## 3. Proposed Solution
+OVOL purchasing staff currently compare purchasing documents
+manually to identify differences in product information,
+prices, quantities and delivery details.
 
-Develop an automated purchase order comparison system that receives structured purchasing information from UC02 and compares the relevant details across the three documents.
+This process can be time-consuming, especially when
+documents contain multiple products.
 
-The system uses the latest approved purchase order as the master record, identifies discrepancies and generates an exception report for purchasing staff to review.
+Important discrepancies may be overlooked, resulting in
+incorrect purchasing quantities, prices or delivery arrangements.
 
-## 4. Objectives
+## 3. Objective
 
-- Reduce manual purchasing document comparisons.
-- Improve the accuracy of purchasing information.
-- Automatically identify discrepancies between documents.
-- Provide a clear overview of purchasing errors.
-- Allow purchasing staff to investigate and resolve discrepancies.
-- Prevent incorrect purchasing information from proceeding to ERP entry.
+- Automate the comparison of purchasing information.
+- Identify mismatches between related purchasing documents.
+- Use the latest approved PO as the authoritative
+  purchasing document.
+- Generate clear exception reports.
+- Allow purchasing staff to review and resolve discrepancies.
+- Maintain a history of purchasing comparisons.
 
-## 5. Actors
+## 4. Actors
 
-**Primary Actor:**
-- Purchasing staff
+Primary Actor:
+- Purchasing Staff
 
-**Supporting Actors:**
-- Administrator
-- Automated comparison system
-- Purchasing Document Extraction & Management module
-- Purchasing database
+Secondary Actors:
+- Authorised Purchasing Approver
+- System Administrator
+
+External Actors:
+- Supplier providing clarification or revised confirmation
+
+## 5. Trigger
+
+Purchasing staff receive verified purchasing information
+from Seth's Purchasing Document Extraction & Management System
+and want to perform a comparison.
 
 ## 6. Preconditions
 
-- The purchasing staff member is logged in.
-- The staff member has the required access permissions.
-- The purchasing documents have been uploaded through UC02.
-- Relevant purchasing information has been extracted and reviewed.
-- The latest approved purchase order has been identified.
-- The purchasing record is marked Ready for Comparison.
+- Purchasing staff are logged in.
+- The staff member has access to the comparison module.
+- The three purchasing documents have been processed.
+- Extracted purchasing information has been verified.
+- The latest approved PO revision has been identified.
 
-## 7. Trigger
+## 7. Postconditions
 
-The purchasing staff member selects Start Comparison for a purchasing record that is ready for verification.
+- A purchasing comparison record is created.
+- Matching and mismatching information is identified.
+- Detected discrepancies are recorded.
+- An exception report is generated.
+- Purchasing staff can review and manage exceptions.
+- Comparison results and review history are saved.
 
 ## 8. Main Flow
 
-1. The purchasing staff member opens the PO Comparison page.
-2. The system displays purchase orders that are ready for comparison.
-3. The staff member selects a purchase order.
-4. The system displays the associated re-order spreadsheet, approved purchase order and supplier sales confirmation.
-5. The staff member selects Compare Documents.
-6. The system retrieves the structured information from UC02.
-7. The system identifies matching product line items across the documents.
-8. The system uses the latest approved purchase order as the master record.
-9. The system compares unit prices, quantities, currencies and delivery dates.
-10. The system checks for missing and additional products.
-11. The system displays the comparison results.
-12. Matching information is clearly distinguished from discrepancies.
-13. If discrepancies are found, the system creates discrepancy records and marks the purchase order as Requires Review.
-14. The staff member reviews the discrepancies.
-15. The staff member adds investigation notes and requests corrections where necessary.
-16. Corrected purchasing documents are uploaded through UC02.
-17. The staff member runs the comparison again.
-18. Once every required check passes, the staff member confirms the verification.
-19. The system marks the purchase order as Ready for ERP Entry.
-20. The comparison results are saved for future reference.
+### Scenario A: Create Purchasing Comparison
 
-## 9. Alternative Flows
+1. Purchasing staff open Document Comparison.
+2. The system displays available verified purchasing records.
+3. The staff member selects a purchasing record.
+4. The system retrieves the structured information from
+   the three purchasing documents.
+5. The system identifies the latest approved PO revision.
+6. The staff member selects Run Comparison.
 
-### A1 — All Information Matches
+### Scenario B: Perform Automated Comparison
 
-1. The system completes the comparison.
-2. No discrepancies are detected.
-3. The staff member reviews the successful results.
-4. The staff member confirms the verification.
-5. The system marks the purchase order as Ready for ERP Entry.
+1. The system identifies corresponding products across
+   the purchasing documents.
+2. The system compares the Re-order Excel information
+   against the approved PO where corresponding fields exist.
+3. The system compares the Supplier Sales Confirmation
+   against the approved PO.
+4. The system checks quantities, unit prices, currency,
+   delivery dates and product information.
+5. The system identifies missing or additional products.
+6. The system highlights matching and mismatching fields.
+7. Detected discrepancies are saved as exception records.
+8. The system displays the comparison results.
 
-### A2 — View Comparison History
+### Scenario C: Review Purchasing Exceptions
 
-1. The staff member opens Comparison History.
-2. The system displays previous comparison records.
-3. The staff member searches by PO number, supplier or status.
-4. The staff member selects a comparison to view its results and associated documents.
+1. The staff member opens the exception report.
+2. The system displays all identified discrepancies.
+3. The staff member selects an exception.
+4. The system displays the original and conflicting values.
+5. The staff member investigates the discrepancy.
+6. The staff member records an explanation or proposed
+   corrective action.
+7. The exception is referred to an authorised purchasing
+   approver when required.
+8. The exception status is updated.
+9. Revised documents are requested when necessary.
 
-### A3 — Review Discrepancy
+### Scenario D: Recompare and Validate
 
-1. The staff member selects a flagged discrepancy.
-2. The system displays the expected value, actual value and source documents.
-3. The staff member investigates the difference.
-4. The staff member adds a review note.
-5. The system saves the updated review information.
-6. The discrepancy remains unresolved until the source information is corrected and successfully rechecked.
+1. Purchasing staff obtain corrected or revised documents.
+2. The revised documents are processed through Seth's system.
+3. The staff member runs a new comparison.
+4. The system checks the latest verified document information.
+5. The system retains the previous comparison history.
+6. If no discrepancies remain, the comparison is marked
+   as having passed validation.
+7. Authorised purchasing staff confirm the results.
 
-### A4 — Generate Exception Report
+### Scenario E: Generate Exception Report
 
-1. The staff member opens a comparison result containing discrepancies.
-2. The staff member selects Generate Exception Report.
-3. The system prepares a report containing the identified discrepancies.
-4. The staff member previews the report.
-5. The staff member downloads the report for further investigation.
+1. The staff member selects a completed comparison.
+2. The system prepares the comparison summary.
+3. The report displays matching information and discrepancies.
+4. The report includes review notes and exception statuses.
+5. The staff member previews the report.
+6. The staff member downloads the exception report.
+7. The system records the generated report.
 
-### A5 — Delete Unfinished Comparison
+## 9. Alternative Flow
 
-1. The staff member selects an eligible unfinished comparison record.
-2. The staff member selects Delete.
-3. The system displays a confirmation message.
-4. The staff member confirms deletion.
-5. The original purchasing documents remain available.
+- No discrepancies are detected and the comparison passes validation.
+- Purchasing staff filter exceptions by mismatch type.
+- Purchasing staff save a comparison review before completing it.
+- Purchasing staff request a revised Supplier Sales Confirmation.
+- Purchasing staff perform another comparison using a revised PO.
+- Purchasing staff retrieve previous comparison results.
 
-## 10. Exception Flows
+## 10. Exception Flow
 
-- Missing purchasing document: Prevent comparison and redirect the staff member to UC02.
-- Missing master purchase order: Request confirmation of the latest approved PO.
-- Unmatched product code: Flag the product for manual review.
-- Ambiguous product match: Request staff confirmation instead of automatically matching uncertain products.
-- Missing product: Flag the missing product as a discrepancy.
-- Additional product: Flag the unexpected product as a discrepancy.
-- Currency mismatch: Display both currency values without silently converting them.
-- Invalid or missing comparison value: Flag the information for review.
-- Comparison failure: Display an error and allow the staff member to retry.
-- Outdated comparison: Require a new comparison when a source document changes.
-- Unresolved discrepancies: Prevent the purchase order from being marked Ready for ERP Entry.
-- Report generation failure: Preserve the comparison results and allow report generation to be retried.
+- Unverified purchasing information:
+  The system prevents comparison and requests verification.
 
-## 11. Postconditions
+- Missing required document:
+  The system prevents the comparison from proceeding.
 
-- Purchasing information has been compared against the latest approved PO.
-- Matching and mismatched information is clearly displayed.
-- Detected discrepancies and review notes are stored.
-- Exception reports are available for staff review.
-- Only purchase orders that pass all required checks are marked Ready for ERP Entry.
-- Previous comparison results remain available for reference.
+- Product cannot be matched:
+  The system flags the item for manual review.
 
-## 12. CRUD Operations
+- Missing comparison information:
+  The system marks the field as requiring review rather
+  than treating it as a match.
 
-| Operation | Function |
-|---|---|
-| Create | Create comparison records and discrepancy review records |
-| Retrieve | View comparison results, discrepancies and exception reports |
-| Update | Update discrepancy investigation notes and review information |
-| Delete | Delete eligible unfinished comparison records |
+- Incorrect PO revision:
+  The system requests confirmation of the latest approved PO.
 
-## 13. Data Requirements
+- Report generation failure:
+  The system displays an error and allows the staff member
+  to retry.
 
-Comparison information:
+## 11. CRUD Operations
 
-- Comparison ID
-- Purchase order record ID
-- Master PO version
-- Comparison date and time
-- Total checks performed
-- Number of matching fields
-- Number of discrepancies
-- Comparison status
-- Reviewed by
+| Operation | Functionality |
+|-----------|---------------|
+| Create | Create comparison records and exception cases |
+| Retrieve | View comparison results, exception reports and history |
+| Update | Update exception notes, corrective actions and review statuses |
+| Delete | Remove unused draft comparisons or invalid draft exception records |
 
-Discrepancy information:
+Finalised comparison and approval history must be retained.
 
-- Discrepancy ID
-- Comparison ID
-- Product code or description
-- Discrepancy type
-- Expected value
-- Actual value
-- Source document
-- Investigation notes
-- Resolution status
+## 12. Business Rules and Validation
 
-Exception report information:
+- The Re-order Excel file is treated as the purchasing demand source.
+- The latest approved PO revision is the authoritative
+  purchasing document.
+- The Supplier Sales Confirmation must be compared against
+  the approved PO.
+- Any unit price mismatch must be flagged.
+- Any quantity mismatch must be flagged.
+- Currency mismatches must be flagged.
+- Delivery date discrepancies must be flagged.
+- Missing or additional products must be flagged.
+- Products must be matched using reliable product identifiers
+  or specifications.
+- Unresolved exceptions require purchasing review.
+- Approval notes alone must not change mismatching values
+  into matching values.
+- Revised purchasing information must be revalidated.
+- Only authorised purchasing staff can approve reviews.
+- The system does not automatically create Purchase Orders
+  in OVOL's existing ERP.
 
-- Report ID
-- Comparison ID
-- Report creation date
-- Generated file
-- Generated by
+## 13. Exception Types
 
-## 14. Business Rules and Validation
+- Unit Price Mismatch
+- Quantity Mismatch
+- Currency Mismatch
+- Delivery Date Mismatch
+- Missing Product
+- Additional Product
+- Product Information Mismatch
+- Missing or Unverified Information
 
-- The latest approved purchase order must be treated as the master record.
-- Relevant information must be compared across all three purchasing documents.
-- Product matching should use reliable product identifiers where available.
-- Missing and additional products must be flagged.
-- Unit price, quantity, currency and delivery date mismatches must be identified.
-- The system must not automatically modify approved purchase order information to match a supplier document.
-- Staff investigation notes must not automatically remove genuine discrepancies.
-- Revised documents require a new comparison.
-- All required checks must pass before ERP entry is permitted.
-- Completed comparison results must be preserved for accountability.
-- Staff remain responsible for entering verified purchasing information into OVOL's ERP system.
+## 14. User Journey
 
-## 15. System Integration and Proposed Prototype Screens
+| Stage | User Action | System Response |
+|-------|-------------|-----------------|
+| Selection | Select verified purchasing record | Retrieve purchasing information |
+| Comparison | Run automated comparison | Cross-reference document fields |
+| Results | View comparison results | Highlight matches and discrepancies |
+| Investigation | Select an exception | Display conflicting values |
+| Review | Record findings and corrective actions | Update exception status |
+| Revalidation | Compare revised documents | Generate updated comparison results |
+| Report | Preview and download report | Generate exception report |
+| History | View previous comparisons | Display historical records |
 
-UC01 provides authenticated access to the purchasing module.
+## 15. Expected Benefits
 
-UC03 receives extracted and reviewed purchasing information from UC02.
-
-When document corrections are required, the purchasing staff member returns to UC02 to upload or review the revised information.
-
-UC03 passes purchasing verification statuses and discrepancy counts to the shared operations dashboard.
-
-Proposed screens:
-
-1. PO Comparison Dashboard
-2. Select Purchase Order
-3. Document Comparison Preview
-4. Comparison Processing
-5. Comparison Results
-6. Discrepancy List
-7. Discrepancy Details
-8. Discrepancy Review Form
-9. Exception Report Preview
-10. Comparison History
-11. Verification Success
-12. Comparison Error States
+- Reduced manual document comparison.
+- Faster detection of purchasing discrepancies.
+- Improved purchasing accuracy.
+- Better visibility of unresolved exceptions.
+- Easier investigation and correction of purchasing issues.
+- Improved traceability of purchasing decisions.
