@@ -1,230 +1,225 @@
-# UC04 — AI Picking Slip Extraction & Sorting
+# Use Case 04: AI Picking Slip Extraction & Sorting
 
-## 1. Project Information
+## Project Information
+- Company: OVOL Singapore
+- Project: OVOL Smart Warehouse & Delivery Management System
+- Member: Najib
+- Problem Statement: PS 9B - Delivery Note Photos to 3PL
 
-- Project Name: OVOL Smart Operations Management System
-- Student Name: Najib
-- Use Case ID: UC04
-- Feature: AI Picking Slip Extraction & Sorting
-- Problem Statement: PS 9B — Delivery Note Photos to 3PL
+## 1. Description
 
-## 2. Problem Description
+The AI Picking Slip Extraction & Sorting System allows
+warehouse staff to upload picking slips and automatically
+extract relevant delivery information.
 
-OVOL warehouse staff currently photograph system-generated picking slips and send them to a third-party logistics provider.
+The extracted information is converted into structured
+delivery fields, including customer details, delivery
+instructions and special-item indicators.
 
-The logistics provider manually enters the delivery information from these photographs into a spreadsheet before dispatching drivers.
+Warehouse staff can review, correct and verify the extracted
+information before submitting it to the Delivery Records
+& Export Management System.
 
-This process involves repeated manual data entry, takes additional time and may result in inaccurate delivery information or overlooked delivery instructions.
+## 2. Business Problem
 
-Special items such as foam boards, PVC and rolls may also require additional attention during delivery preparation.
+OVOL warehouse staff currently photograph system-generated
+picking slips and send the photographs to the third-party
+logistics provider (3PL).
 
-## 3. Proposed Solution
+The 3PL manually reads the photographs and enters the
+required information into Excel spreadsheets for job
+coordination and driver dispatch.
 
-Develop an AI-assisted document extraction and sorting system that reads OVOL's picking slips and converts the relevant delivery information into structured digital fields.
+This process requires unnecessary manual data entry and
+may result in missing or inaccurate delivery information.
 
-The system identifies special items and important delivery remarks, while allowing warehouse staff to review and correct extracted information before confirming the delivery record.
+## 3. Objective
 
-Verified information is then passed to UC05 for delivery record management and Excel export.
+- Digitise information from warehouse picking slips.
+- Reduce manual transcription of delivery details.
+- Extract relevant delivery information automatically.
+- Identify special items and delivery restrictions.
+- Allow warehouse staff to review extraction results.
+- Provide verified delivery information for digital export.
 
-## 4. Objectives
+## 4. Actors
 
-- Reduce manual transcription of picking slip information.
-- Automatically extract relevant delivery information.
-- Organise extracted information into structured fields.
-- Identify special items and important delivery instructions.
-- Improve the accuracy of delivery information through staff verification.
-- Prepare verified delivery information for digital export to the 3PL provider.
+Primary Actor:
+- Warehouse Staff
 
-## 5. Actors
+Secondary Actors:
+- Warehouse Supervisor
+- System Administrator
 
-**Primary Actor:**
-- Warehouse staff
+External Actor:
+- Third-Party Logistics Provider (3PL)
 
-**Supporting Actors:**
-- Administrator
-- AI-assisted document extraction system
-- Delivery database
-- Delivery Records & Export Management module
+## 5. Trigger
+
+Warehouse staff receive system-generated picking slips
+that need to be processed into digital delivery information.
 
 ## 6. Preconditions
 
-- The warehouse staff member is logged in.
-- The staff member has permission to access delivery functions.
-- A supported picking slip document is available.
-- The extraction system is available.
+- Warehouse staff are logged in.
+- The staff member has access to the picking slip module.
+- A picking slip is available for upload.
+- The document uses a supported file format.
 
-## 7. Trigger
+## 7. Postconditions
 
-Warehouse staff receive a picking slip that needs to be processed for delivery coordination.
+- The uploaded picking slip is stored.
+- Relevant delivery information is extracted and structured.
+- Special items and delivery restrictions are identified.
+- Extracted information is reviewed and verified.
+- Verified information is available to Nazmi's Delivery
+  Records & Export Management System.
 
 ## 8. Main Flow
 
-1. The warehouse staff member opens the AI Extraction page.
-2. The staff member selects Upload Picking Slip.
-3. The staff member selects the original picking slip file.
-4. The system validates the file.
-5. The system displays a preview of the original document.
-6. The staff member confirms the upload.
-7. The system extracts relevant delivery information.
-8. The extracted information is sorted into appropriate fields.
-9. The system identifies the customer name, delivery address, DO number, total weight, pallet quantity where available and delivery remarks.
-10. If the delivery address is unavailable, the system uses the customer account address where available and indicates that a fallback address was used.
-11. The system checks stock descriptions for special items such as foam boards, PVC and rolls.
-12. The system highlights important delivery instructions and restrictions found in the original remarks.
-13. The system identifies the S&D order indication where available.
-14. The system displays the original picking slip alongside the extracted information.
-15. The staff member reviews the extracted information and special-handling flags.
-16. The staff member corrects any inaccurate or missing information using the original document.
-17. The system validates the reviewed information and checks for duplicate DO numbers.
-18. The staff member selects Confirm and Verify.
-19. The system saves the verified information.
-20. The delivery record becomes available in UC05.
+### Scenario A: Upload Picking Slips
 
-## 9. Alternative Flows
+1. Warehouse staff open Picking Slips.
+2. The system displays existing picking slip records.
+3. The staff member selects Upload Picking Slip.
+4. The staff member selects one or more picking slip files.
+5. The system validates the uploaded files.
+6. The uploaded files are saved as picking slip records.
 
-### A1 — Save Extraction Draft
+### Scenario B: Extract and Sort Delivery Information
 
-1. The staff member reviews the extracted information.
-2. The staff member selects Save Draft before verification.
-3. The system saves the incomplete extraction record.
-4. The staff member can return later to complete verification.
+1. The staff member selects Start Extraction.
+2. The system reads the uploaded picking slip.
+3. The system extracts relevant delivery information using AI.
+4. The extracted information is organised into delivery fields.
+5. The system identifies the Delivery Order number,
+   customer details and delivery address.
+6. The system identifies the total order weight and pallet
+   quantity where available.
+7. The system extracts delivery remarks.
+8. The system identifies special items and delivery restrictions.
+9. The system displays the extracted information.
 
-### A2 — View Existing Extraction
+### Scenario C: Review and Verify Extraction
 
-1. The staff member opens the extraction record list.
-2. The staff member searches by file name, DO number, customer name or status.
-3. The system displays matching extraction records.
-4. The staff member selects a record to view the original document and extracted information.
+1. The staff member opens the extraction review page.
+2. The system displays the original picking slip alongside
+   the extracted information.
+3. The staff member reviews the extracted fields.
+4. The staff member corrects inaccurate or incomplete information.
+5. The staff member confirms special-item indicators
+   and delivery instructions.
+6. The system validates the information.
+7. The staff member confirms the verification.
+8. The system marks the picking slip as Verified.
+9. The verified information is made available to Nazmi's
+   Delivery Records & Export Management System.
 
-### A3 — Correct Extracted Information
+### Scenario D: Manage Picking Slip Records
 
-1. The staff member identifies an inaccurate field.
-2. The staff member compares it with the original picking slip.
-3. The staff member enters the correct information.
-4. The system validates and saves the correction.
+1. The staff member opens Picking Slip History.
+2. The system displays uploaded picking slips.
+3. The staff member searches or filters the records.
+4. The staff member selects a picking slip.
+5. The system displays the source document and extraction details.
+6. The staff member manages eligible draft or unverified records.
 
-### A4 — Review Special Handling
+## 9. Alternative Flow
 
-1. The system displays suggested special-handling flags.
-2. The staff member reviews the stock descriptions and original remarks.
-3. The staff member adds, edits or removes incorrect flags.
-4. The staff member confirms the final handling information.
-5. The system saves the confirmed information.
+- The staff member uploads multiple picking slips.
+- The staff member manually enters unreadable information.
+- The staff member retries document extraction.
+- The staff member saves an incomplete extraction as a draft.
+- The staff member replaces an incorrect draft picking slip.
+- The staff member filters records by processing status.
 
-### A5 — Re-verify Edited Delivery Record
+## 10. Exception Flow
 
-1. The system receives a delivery record marked Pending Review from UC05.
-2. The staff member opens the record.
-3. The staff member reviews the updated information.
-4. The staff member checks the original document or other confirmed source information.
-5. The staff member confirms the verification.
-6. The record returns to UC05 with its updated verification status.
+- Unsupported file format:
+  The system rejects the file and displays an error.
 
-### A6 — Delete Extraction Draft
+- Unclear or unreadable picking slip:
+  The system requests a clearer file or manual correction.
 
-1. The staff member selects an eligible extraction draft.
-2. The staff member selects Delete.
-3. The system displays a confirmation message.
-4. The staff member confirms deletion.
-5. The system removes the eligible draft.
+- Missing required delivery information:
+  The system highlights incomplete fields.
 
-## 10. Exception Flows
+- Duplicate Delivery Order number:
+  The system warns the staff member and checks whether
+  the document is a duplicate or a valid related picking slip.
 
-- Unsupported file format: Reject the file and display the supported formats.
-- Empty or unreadable file: Request a replacement document.
-- Extraction failure: Allow extraction to be retried or information to be entered manually from the original picking slip.
-- Missing delivery address: Use the customer account address if available and indicate the fallback.
-- Both addresses unavailable: Flag the record for staff review and prevent verification.
-- Missing required information: Highlight incomplete fields and prevent verification.
-- Missing pallet quantity: Allow the field to remain blank when unavailable.
-- Duplicate DO number: Warn the staff member and request review of the existing record.
-- Unclear stock description: Flag the information for manual special-handling review.
-- Invalid numeric information: Prevent verification until corrected.
-- Restricted deletion: Prevent deletion of source documents or records needed for verified or exported delivery history.
+- Extraction failure:
+  The system allows the staff member to retry or enter
+  the information manually.
 
-## 11. Postconditions
+- Missing pallet quantity:
+  The system marks the information as unavailable when
+  it is not provided in the original document.
 
-- Relevant delivery information is extracted and stored in structured fields.
-- Special items and delivery restrictions are identified and reviewed.
-- Warehouse staff have verified the required information.
-- Verified delivery records become available in UC05.
-- Incomplete extraction records remain saved as drafts.
-- Original picking slips are retained for reference.
+## 11. CRUD Operations
 
-## 12. CRUD Operations
+| Operation | Functionality |
+|-----------|---------------|
+| Create | Upload picking slips and create extraction records |
+| Retrieve | View, search and filter picking slips and extraction history |
+| Update | Correct extracted fields and manage verification status |
+| Delete | Remove incorrect or unused draft picking slip records |
 
-| Operation | Function |
-|---|---|
-| Create | Upload picking slips and create extraction drafts |
-| Retrieve | View original documents and extracted information |
-| Update | Correct extracted fields and special-handling information |
-| Delete | Delete eligible extraction drafts |
+## 12. Business Rules and Validation
 
-## 13. Data Requirements
+- Picking slips must use supported file formats.
+- Extracted information must be checked by warehouse staff.
+- Delivery Order numbers must be recorded.
+- Customer names and delivery addresses must be provided
+  before verification.
+- Weight must be a valid numeric value with a clear unit.
+- Pallet quantity must be captured if available.
+- Missing pallet quantity must not be automatically recorded as zero.
+- Original delivery remarks must be preserved.
+- Special delivery restrictions must be clearly indicated.
+- S&D orders involving foam board, PVC or rolls must be flagged.
+- Unreadable information must not be invented.
+- Only verified information can be transferred to
+  the Delivery Records & Export Management System.
+- Source documents linked to delivery records must be retained.
 
-Picking slip information:
+## 13. Delivery Information
 
-- Picking slip ID
-- File name
-- Original document
-- Upload date and time
-- Uploaded by
-- Extraction status
-
-Extracted delivery information:
+Required information:
 
 - Delivery Order (DO) number
 - Customer name
-- Customer account address, where available
 - Delivery address
 - Total order weight
-- Weight unit
-- Pallet quantity, where available
+- Pallet quantity, if available
 - Delivery remarks
-- Stock descriptions
-- S&D order indication
-- Special-handling flags
-- Verification status
-- Verified by
-- Verification date and time
+- Special-item or S&D indicator
 
-## 14. Business Rules and Validation
+Additional information where available:
 
-- The original picking slip must be preserved.
-- TXT picking slips are the preferred input where available.
-- Extracted information must be reviewed before verification.
-- The specified delivery address takes priority over the customer account address.
-- The customer account address may be used when the delivery address is unavailable.
-- Missing information must not be invented.
-- Pallet quantity is optional when unavailable.
-- Special items must be identified using available stock descriptions.
-- Original delivery remarks must be preserved.
-- Special-handling suggestions require staff confirmation.
-- The system must not invent vehicle restrictions or handling thresholds.
-- Duplicate DO numbers must be reviewed.
-- Only verified delivery records can proceed to final export.
+- Requested delivery date
+- Requested delivery time
+- Urgent delivery instructions
+- Vehicle-size restrictions
+- Other delivery handling instructions
 
-## 15. System Integration and Proposed Prototype Screens
+## 14. User Journey
 
-UC01 provides authenticated access to the delivery module.
+| Stage | User Action | System Response |
+|-------|-------------|-----------------|
+| Upload | Select picking slip files | Validate and save documents |
+| Extraction | Start document extraction | Read relevant delivery information |
+| Sorting | Review structured delivery fields | Display extracted information |
+| Correction | Correct inaccurate fields | Validate and save changes |
+| Verification | Confirm delivery information | Mark picking slip as Verified |
+| Handover | Submit verified information | Make data available to delivery records |
+| History | View previously uploaded slips | Display extraction records |
 
-UC04 processes picking slips, extracts and sorts their information, and passes verified delivery records to UC05.
+## 15. Expected Benefits
 
-UC04 also receives edited delivery records from UC05 when re-verification is required.
-
-The shared operations dashboard displays relevant extraction and verification statuses.
-
-Proposed screens:
-
-1. AI Extraction Dashboard
-2. Upload Picking Slip
-3. Picking Slip Preview
-4. Extraction Processing
-5. Extracted Information Review
-6. Special-Handling Review
-7. Extraction Draft List
-8. Edit Extracted Information
-9. Verification Confirmation
-10. Re-verification Page
-11. Delete Draft Confirmation
-12. Extraction and Validation Error States
+- Reduced manual transcription of picking slips.
+- Faster preparation of delivery information.
+- Reduced risk of missing delivery instructions.
+- Better identification of special items.
+- Improved accuracy of structured delivery information.
+- Easier digital information sharing with the 3PL.
