@@ -77,84 +77,69 @@ that need to be processed and compared.
 
 ## 8. Main Flow
 
-### Scenario A: Create Purchasing Document Record
+Scenario: Create and Manage Purchasing Document Record
 
-1. Purchasing staff open Purchasing Documents.
-2. The system displays existing purchasing records.
-3. The staff member selects New Purchasing Record.
-4. The staff member enters the relevant purchasing reference.
-5. The staff member uploads the Re-order Excel file.
-6. The staff member uploads the Purchase Order PDF.
-7. The staff member uploads the Supplier Sales Confirmation.
-8. The system validates the uploaded files.
-9. The documents are grouped under the purchasing record.
+Purchasing staff open Purchasing Documents.
 
-### Scenario B: Extract Purchasing Information
+The system displays existing purchasing records.
 
-1. The staff member selects Extract Information.
-2. The system reads the uploaded documents.
-3. Excel processing and AI-assisted extraction are used
-   according to the document format.
-4. The system identifies relevant purchasing information.
-5. The extracted information is organised into structured fields.
-6. The system displays the original documents alongside
-   the extracted information.
-7. Missing or unreadable information is highlighted.
+The staff member selects New Purchasing Record or opens an existing record.
 
-### Scenario C: Review and Verify Information
+For a new record, the staff member enters the relevant purchasing reference.
 
-1. The staff member reviews the extracted information.
-2. The staff member compares the fields with the original documents.
-3. The staff member corrects inaccurate or incomplete fields.
-4. The staff member confirms the latest approved PO revision.
-5. The system validates the corrected information.
-6. The staff member confirms the verification.
-7. The system marks the purchasing record as Verified.
-8. The verified purchasing information becomes available to
-   Wei Xiang's Automated Purchasing Comparison System.
+During the initial setup, the staff member uploads the Re-order Excel file, Purchase Order PDF and Supplier Sales Confirmation.
 
-### Scenario D: Manage Purchasing Documents
+For subsequent updates, the staff member only needs to upload the new Purchase Order PDF.
 
-1. The staff member opens the purchasing document history.
-2. The system displays existing document records.
-3. The staff member searches or filters the records.
-4. The staff member selects a purchasing record.
-5. The system displays its documents and extracted information.
-6. The staff member manages eligible draft records or uploads
-   a revised document when necessary.
+If the existing Re-order Excel file or Supplier Sales Confirmation has been updated, the staff member may re-upload the revised document.
 
-## 9. Alternative Flow
+The system validates the uploaded documents and associates them with the correct purchasing record.
 
-- The staff member saves an incomplete purchasing record as a draft.
-- The staff member manually enters information that could not
-  be extracted.
-- The staff member replaces an incorrect uploaded document.
-- The staff member reprocesses a document.
-- The staff member uploads a revised Purchase Order.
-- The staff member filters records by extraction or verification status.
+The system extracts relevant information from all three document types using Excel processing and AI-assisted extraction.
 
-## 10. Exception Flow
+The extracted information is combined and organised into one structured purchasing record.
 
-- Unsupported file format:
-  The system rejects the file and displays supported formats.
+The system displays the original documents alongside the extracted information.
 
-- Unreadable document:
-  The system requests a clearer document or manual input.
+The staff member reviews the extracted information and corrects any inaccurate or missing values.
 
-- Missing purchasing information:
-  The system highlights the missing fields.
+The staff member confirms the latest approved PO revision.
 
-- Missing required document:
-  The record remains incomplete and cannot be submitted
-  for comparison.
+The system validates the corrected information and preserves previous document versions.
 
-- Extraction failure:
-  The system allows the staff member to retry or enter
-  information manually.
+The staff member confirms the purchasing record.
 
-- Duplicate document:
-  The system warns the staff member before proceeding.
+The system saves the record and marks it as Verified / Ready for Comparison.
 
+The verified purchasing information becomes available to Wei Xiang's Automated Purchasing Comparison System (UC03).
+
+9. Alternative Flow
+
+The staff member saves an incomplete purchasing record as a draft.
+
+The staff member manually enters information that could not be extracted.
+
+The staff member retries document extraction.
+
+The staff member searches or filters existing purchasing records.
+
+10. Exception Flow
+
+Unsupported file format: The system rejects the file and displays supported formats.
+
+Unreadable document: The system rejects the document and requests a clearer replacement.
+
+Missing purchasing information: The system highlights missing fields and prevents verification.
+
+Missing required document: The record remains incomplete and cannot be submitted for comparison.
+
+Extraction failure: The system allows the staff member to retry extraction or enter information manually.
+
+Duplicate PO number: The system warns the staff member and displays the existing purchasing record.
+
+Mismatched documents: The system alerts the staff member when documents do not match the purchasing reference.
+
+Unconfirmed PO version: The system prevents the record from being marked Ready for Comparison.
 ## 11. CRUD Operations
 
 | Operation | Functionality |
